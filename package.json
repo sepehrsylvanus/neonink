@@ -1,0 +1,30 @@
+{
+  "name": "neon-ink",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "yarn workspace @neonink/shared build && concurrently -n api,web -c magenta,cyan \"yarn workspace @neonink/api start:dev\" \"yarn workspace @neonink/web dev\"",
+    "dev:api": "yarn workspace @neonink/api start:dev",
+    "dev:web": "yarn workspace @neonink/web dev",
+    "build": "yarn workspace @neonink/shared build && yarn workspace @neonink/api build && yarn workspace @neonink/web build",
+    "typecheck": "yarn workspace @neonink/api typecheck && yarn workspace @neonink/web typecheck",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:migrate": "yarn workspace @neonink/api prisma:migrate",
+    "db:seed": "yarn workspace @neonink/api prisma:seed",
+    "db:studio": "yarn workspace @neonink/api prisma:studio",
+    "db:reset": "yarn workspace @neonink/api prisma:reset",
+    "postinstall": "yarn workspace @neonink/shared build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}
